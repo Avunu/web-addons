@@ -437,11 +437,11 @@
     "oca-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1795107218,
-        "narHash": "sha256-cR01pMsUmwvRKNjLFMsExjeBn8XafCSJ6pk18u08tOs=",
+        "lastModified": 1796057177,
+        "narHash": "sha256-Xx0DdL7Dzp2UvFCYYrIUkrKex13cfnWHDx2Li3b15RQ=",
         "owner": "OCA",
         "repo": "web",
-        "rev": "b25d75b921d007006468de68040a622121c0e396",
+        "rev": "c7374a8c17a7764808a776cce2fe30976de5de3e",
         "type": "github"
       },
       "original": {
