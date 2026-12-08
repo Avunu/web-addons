@@ -23,6 +23,7 @@ allowed_scopes = [
   "main",
   "release",
   "tests",
+  "web_global_search",
   "web_theme_carbon",
 ]
 subject_length = 100
