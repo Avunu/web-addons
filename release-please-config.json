@@ -66,6 +66,16 @@
     }
   ],
   "packages": {
+    "web_global_search": {
+      "component": "web_global_search-18.0",
+      "exclude-paths": [
+        "web_global_search/tests",
+        "web_global_search/readme",
+        "web_global_search/i18n",
+        "web_global_search/i18n_extra",
+        "web_global_search/static/description"
+      ]
+    },
     "web_theme_carbon": {
       "component": "web_theme_carbon-18.0",
       "exclude-paths": [

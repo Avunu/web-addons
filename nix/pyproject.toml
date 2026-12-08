@@ -17,6 +17,7 @@ dependencies = [
     # >>> odoo-nix: install set (managed from modules.txt) >>>
     "odoo",
     "packaging",
+    "odoo-addon-web_global_search",
     "odoo-addon-web_theme_carbon",
     # <<< odoo-nix: install set <<<
 ]
@@ -62,6 +63,7 @@ constraint-dependencies = ["setuptools<81"]
     "odoo-addon-web_filter_header_button" = { path = "../.odoo-nix/modules/web/web_filter_header_button" }
     "odoo-addon-web_font_size_report_layout" = { path = "../.odoo-nix/modules/web/web_font_size_report_layout" }
     "odoo-addon-web_form_banner" = { path = "../.odoo-nix/modules/web/web_form_banner" }
+    "odoo-addon-web_global_search" = { path = "../web_global_search", editable = true }
     "odoo-addon-web_group_expand" = { path = "../.odoo-nix/modules/web/web_group_expand" }
     "odoo-addon-web_help" = { path = "../.odoo-nix/modules/web/web_help" }
     "odoo-addon-web_ir_actions_act_multi" = { path = "../.odoo-nix/modules/web/web_ir_actions_act_multi" }

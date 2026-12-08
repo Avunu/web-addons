@@ -1,12 +1,13 @@
 # Avunu web addons
 
-An IBM Carbon Design System theme for the Odoo backend, in light and dark, with per-company brand colours. It is an Odoo 18.0 module built and maintained by [Avunu LLC](https://avunu.net) for our own client work and published for anyone to use. The repository extends [OCA/web](https://github.com/OCA/web): the theme builds on that repository's `web_responsive` and `web_dark_mode` rather than duplicating them.
+Odoo 18.0 backend addons: an IBM Carbon Design System theme, in light and dark with per-company brand colours, and a header search button that works with any theme. They are built and maintained by [Avunu LLC](https://avunu.net) for our own client work and published for anyone to use. The repository extends [OCA/web](https://github.com/OCA/web): the theme builds on that repository's `web_responsive` and `web_dark_mode` rather than duplicating them.
 
 ## Modules
 
 | Module | What it does | Licence |
 | --- | --- | --- |
 | [`web_theme_carbon`](web_theme_carbon/README.md) | IBM Carbon Design System theme for the Odoo backend, light (g10) and dark (g100), with per-company brand colours | AGPL-3.0-or-later |
+| [`web_global_search`](web_global_search/README.md) | A search button in the header bar that opens Odoo's command palette on menu search; works with any backend theme | AGPL-3.0-or-later |
 
 Each module's README explains why it exists and how it works.
 
@@ -42,7 +43,8 @@ Each module's `__manifest__.py` is the source of truth. Besides the Odoo core mo
 
 | Module | Needs from OCA or others | Python packages |
 | --- | --- | --- |
-| `web_theme_carbon` | `web_responsive` and `web_dark_mode` ([OCA/web](https://github.com/OCA/web)) | none |
+| `web_theme_carbon` | `web_responsive` and `web_dark_mode` ([OCA/web](https://github.com/OCA/web)), and `web_global_search` (this repository) | none |
+| `web_global_search` | none beyond `web` | none |
 
 Both OCA modules exclude `web_enterprise` in their manifests, so Odoo will not install the theme in a database that has Odoo Enterprise's `web_enterprise`.
 

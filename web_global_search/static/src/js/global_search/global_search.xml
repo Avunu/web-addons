@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <!--
+        Shaped like the surrounding systray buttons so it sits in Odoo's systray
+        row without template inheritance. It carries no styling: a theme that
+        wants a different look restyles .o_global_search_button.
+    -->
+    <t t-name="web_global_search.GlobalSearchButton">
+        <button
+            type="button"
+            class="o_global_search_button o_nav_entry btn border-0"
+            t-att-title="title"
+            t-att-aria-label="title"
+            t-on-click="onClick"
+        >
+            <i class="oi oi-search" role="img" aria-hidden="true" />
+        </button>
+    </t>
+</templates>
