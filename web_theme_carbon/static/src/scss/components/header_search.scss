@@ -1,13 +1,15 @@
-// Carbon UI Shell global search, in the header.
+// Carbon UI Shell global search button, in the header.
 //
+// The button itself is provided by web_global_search, which this theme depends
+// on; it carries no styling, so the Carbon header-action treatment lives here.
 // The button lives in Odoo's systray row, so it inherits the navbar entry
-// geometry from $o-navbar-* and only needs the Carbon header-action treatment:
-// square, full-height, and hovering by changing layer rather than tinting.
+// geometry from $o-navbar-* and only needs square, full-height, and hovering by
+// changing layer rather than tinting.
 //
 // Colours come from the shell tokens, not --cds-*: Carbon's header is g100 in
 // both themes and must not flip with the page.
 
-.o_main_navbar .o_carbon_header_search {
+.o_main_navbar .o_global_search_button {
     display: flex;
     align-items: center;
     justify-content: center;

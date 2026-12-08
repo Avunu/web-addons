@@ -10,7 +10,7 @@
     # AGPL-3 is inherited from web_dark_mode (AGPL-3).
     # web_responsive is LGPL-3 and does not itself force this.
     "license": "AGPL-3",
-    "depends": ["web", "web_responsive", "web_dark_mode"],
+    "depends": ["web", "web_responsive", "web_dark_mode", "web_global_search"],
     "installable": True,
     "data": [
         "views/res_company_views.xml",
@@ -80,9 +80,9 @@
             "web_theme_carbon/static/src/scss/generated/_carbon_fonts.scss",
             "web_theme_carbon/static/lib/carbon/carbon.g10.css",
             "web_theme_carbon/static/src/scss/components/*.scss",
-            # Behaviour, not just styling. Two Carbon patterns Odoo has no
-            # equivalent for: the UI Shell's global search (which opens Odoo's
-            # own command palette) and the data-table toolbar search.
+            # Behaviour, not just styling. The header's global search button is
+            # web_global_search's (a dependency); the data-table toolbar search
+            # is the one Carbon pattern here that Odoo has no equivalent for.
             "web_theme_carbon/static/src/js/**/*.js",
             "web_theme_carbon/static/src/js/**/*.xml",
         ],
