@@ -437,11 +437,11 @@
     "oca-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1796215593,
-        "narHash": "sha256-1PAzo4KC7q8WIxKRIbeuE4qnxlIB3aQgVVur+DtYSYw=",
+        "lastModified": 1796826537,
+        "narHash": "sha256-WZJ3Zsap6dQRB5CYZhv3lkReyTQrdvI4DUxfJDEeljY=",
         "owner": "OCA",
         "repo": "web",
-        "rev": "67f675f05737dbba60329b1b82e0d4851f199cf8",
+        "rev": "f6971d76a1940bc754e4f05c7d72d0a726789427",
         "type": "github"
       },
       "original": {
@@ -454,11 +454,11 @@
     "ocb": {
       "flake": false,
       "locked": {
-        "lastModified": 1797118230,
-        "narHash": "sha256-6fmbTXV3eZvfFoQJkwFSFlfY/bk93JYW4IpMypTKbEg=",
+        "lastModified": 1797723034,
+        "narHash": "sha256-d7cRPjkY5VCQJVyHgsIKr+7HlM2NFduJfV91VfMVc7U=",
         "owner": "OCA",
         "repo": "OCB",
-        "rev": "2b969aa3f4a77dedc0079d875c6dc3af56140658",
+        "rev": "bc3211f04e695b7ff30d98b725f7a8db44d1a804",
         "type": "github"
       },
       "original": {
