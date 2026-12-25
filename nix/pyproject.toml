@@ -139,7 +139,14 @@ packages = []
 
 [tool.odoo-nix]
 schema = 1
-profile = "github:Avunu/odoo-standards-profile/v1"
+profile = "github:Avunu/odoo-standards-profile/release"
+
+[tool.odoo-nix.dependabot]
+# Dependabot reads its config from the default branch only: list every series branch.
+target-branches = ["18.0", "19.0"]
+
+[tool.odoo-nix.ports]
+to = ["19.0"]
 
 [tool.odoo-nix.icons]
 src-icon = "assets/icons/web-addons.png"
