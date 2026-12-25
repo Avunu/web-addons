@@ -26,10 +26,13 @@ the series they are for. This branch targets Odoo 18.0, the series named in
 `.odoo-series`. A release is a tag, `web_theme_carbon-18.0.x.y.z`, with the addon's zip
 and wheel attached to its GitHub release.
 
-To bring a fix or non-breaking change back to an older series, label its pull request
-`backport 18.0` (before or after merging). Once it is merged, CI opens the cherry-pick
-as a pull request on `18.0`, where the series' own gates check it; a conflict opens a
-draft with the conflict committed. Releases stay separate: each series cuts its own.
+Work starts on `18.0`. Once a feature or fix is merged there, CI carries it to `19.0` as
+a pull request of its own, which merges by itself when it applies cleanly and the
+series' own gates pass; one with a conflict or a failing check is labelled
+`port-needs-work`. The label `port <branch>` carries a pull request to another series,
+such as a fix made on `19.0` that `18.0` needs, and `no-port` carries it nowhere.
+Releases stay separate: each series cuts its own, and its `<series>-release` branch
+(`18.0-release`) moves only with one.
 
 ## Install
 
