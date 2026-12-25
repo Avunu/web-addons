@@ -480,11 +480,11 @@
     "ocb": {
       "flake": false,
       "locked": {
-        "lastModified": 1797723034,
-        "narHash": "sha256-d7cRPjkY5VCQJVyHgsIKr+7HlM2NFduJfV91VfMVc7U=",
+        "lastModified": 1798155044,
+        "narHash": "sha256-NUdrgKaDrJfNxxqGk9Qc/5hc7LTqh5EwFRnfx+p68b8=",
         "owner": "OCA",
         "repo": "OCB",
-        "rev": "bc3211f04e695b7ff30d98b725f7a8db44d1a804",
+        "rev": "87c12d7583ef31008a3b2b29578ae348bd4912c9",
         "type": "github"
       },
       "original": {
