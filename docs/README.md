@@ -115,9 +115,9 @@ its README:
 - The cascade tests check for conflicts in the compiled asset bundles, which a static
   scan of the SCSS cannot decide; the README runs them with
   `odoo -u web_theme_carbon --test-enable --stop-after-init`.
-- `pnpm run check` in the module directory (after `pnpm install`) checks
-  that the generated assets are current: it regenerates them in memory, fails if the
-  committed output is stale, and runs the drift audit in strict mode.
+- `pnpm run check` in the module directory (after `pnpm install`) checks that the
+  generated assets are current: it regenerates them in memory, fails if the committed
+  output is stale, and runs the drift audit in strict mode.
 
 ## Licence
 
