@@ -46,7 +46,7 @@ Each module's `__manifest__.py` is the source of truth. Besides the Odoo core mo
 
 Both OCA modules exclude `web_enterprise` in their manifests, so Odoo will not install the theme in a database that has Odoo Enterprise's `web_enterprise`.
 
-`web_theme_carbon` also has a build-time npm toolchain for regenerating its Carbon tokens and IBM Plex fonts; it is not needed to run the theme, because the generated files are committed. See its README.
+`web_theme_carbon` also has a build-time pnpm toolchain for regenerating its Carbon tokens and IBM Plex fonts; it is not needed to run the theme, because the generated files are committed. See its README.
 
 ## Development
 
@@ -74,7 +74,7 @@ odoo-bin -c odoo.conf -d <testdb> -i web_theme_carbon \
 `web_theme_carbon` has automated tests for its brand colours and its cascade. Notes from its README:
 
 - The cascade tests check for conflicts in the compiled asset bundles, which a static scan of the SCSS cannot decide; the README runs them with `odoo -u web_theme_carbon --test-enable --stop-after-init`.
-- `npm run check` in the module directory (after `npm install --ignore-scripts`) checks that the generated assets are current: it regenerates them in memory, fails if the committed output is stale, and runs the drift audit in strict mode.
+- `pnpm run check` in the module directory (after `pnpm install`) checks that the generated assets are current: it regenerates them in memory, fails if the committed output is stale, and runs the drift audit in strict mode.
 
 ## Licence
 

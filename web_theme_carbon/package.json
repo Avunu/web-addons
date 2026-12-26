@@ -18,6 +18,12 @@
     "codegen": "node tools/gen-carbon-tokens.mjs && node tools/gen-fonts.mjs",
     "check": "node tools/gen-carbon-tokens.mjs --check && node tools/gen-fonts.mjs --check && node tools/audit.mjs --strict",
     "audit": "node tools/audit.mjs",
-    "build": "npm run codegen && node tools/audit.mjs"
+    "build": "pnpm run codegen && node tools/audit.mjs"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0"
+    }
   }
 }

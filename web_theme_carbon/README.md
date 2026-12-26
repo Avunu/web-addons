@@ -11,7 +11,7 @@ available.
 ## The one thing to know
 
 **`static/lib/carbon/`, `static/src/scss/generated/` and `static/fonts/` are generated.
-Never edit them by hand.** Run `npm run codegen` instead.
+Never edit them by hand.** Run `pnpm run codegen` instead.
 
 They exist because **Odoo compiles SCSS with libsass 3.6.6**, which has no
 `@use`/`@forward`/`sass:*`, while `@carbon/styles` is written entirely in the Dart Sass
@@ -80,15 +80,15 @@ force it.)
 ## Commands
 
 ```sh
-npm install --ignore-scripts        # IBM_TELEMETRY_DISABLED=true in CI
-npm run codegen                     # regenerate everything
-npm run audit                       # drift guard, warn-only
-npm run check                       # codegen --check + audit --strict   <- CI
+pnpm install                        # no install scripts run: pnpm-workspace.yaml
+pnpm run codegen                    # regenerate everything
+pnpm run audit                      # drift guard, warn-only
+pnpm run check                      # codegen --check + audit --strict   <- CI
 
 odoo -u web_theme_carbon --test-enable --stop-after-init   # cascade tests
 ```
 
-`npm run check` regenerates in memory and byte-compares, so it fails when the committed
+`pnpm run check` regenerates in memory and byte-compares, so it fails when the committed
 output is stale without touching the tree.
 
 ## What is styled
