@@ -27,6 +27,8 @@ exclude: |
   # release-please writes these in its own style
   (^|/)CHANGELOG\.md$|^\.release-please-manifest\.json$|
   # odoo-nix:local-begin exclude
+  # pnpm's lockfiles: multi-document YAML since pnpm 12.
+  (^|/)pnpm-lock\.yaml$|
   # odoo-nix:local-end exclude
   # odoo-nix: locks
   (^|/)(uv|flake)\.lock$|(^|/)package-lock\.json$
