@@ -1,0 +1,28 @@
+# Carbon's stylesheets load each other as `@carbon/<name>/scss/...` through Sass's load
+# path, this directory's node_modules, so all of them have to be there and not only the
+# ones package.json names.
+publicHoistPattern:
+  - "@carbon/*"
+
+# pnpm runs a dependency's install script only when it is allowed here. The @carbon and
+# @ibm ones are IBM's telemetry, which nothing here needs. @parcel/watcher's builds from
+# source only when asked; its prebuilt binary is an installed optional dependency.
+allowBuilds:
+  "@carbon/colors": false
+  "@carbon/feature-flags": false
+  "@carbon/grid": false
+  "@carbon/layout": false
+  "@carbon/motion": false
+  "@carbon/styles": false
+  "@carbon/themes": false
+  "@carbon/type": false
+  "@ibm/plex": false
+  "@ibm/plex-mono": false
+  "@ibm/plex-sans": false
+  "@ibm/plex-sans-arabic": false
+  "@ibm/plex-sans-devanagari": false
+  "@ibm/plex-sans-hebrew": false
+  "@ibm/plex-sans-thai": false
+  "@ibm/plex-sans-thai-looped": false
+  "@ibm/plex-serif": false
+  "@parcel/watcher": false
