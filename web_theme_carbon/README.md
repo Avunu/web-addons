@@ -1,6 +1,6 @@
 # Carbon Backend Theme (`web_theme_carbon`)
 
-IBM [Carbon Design System](https://carbondesignsystem.com/) styling for the Odoo 18
+IBM [Carbon Design System](https://carbondesignsystem.com/) styling for the Odoo
 backend. Light theme is Carbon **g10**, dark is **g100**.
 
 Almost entirely CSS: it restyles Odoo's existing markup rather than replacing it,
