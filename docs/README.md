@@ -11,13 +11,29 @@ per-company brand colours. It is an Odoo 18.0 module built and maintained by
 The repository extends [OCA/web](https://github.com/OCA/web): the theme builds on that
 repository's `web_responsive` and `web_dark_mode` rather than duplicating them.
 
-## Modules
+<!-- odoo-nix:begin addons -->
 
-| Module                                    | What it does                                                                                                     | Licence           |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`web_theme_carbon`](web_theme_carbon.md) | IBM Carbon Design System theme for the Odoo backend, light (g10) and dark (g100), with per-company brand colours | AGPL-3.0-or-later |
+<!-- prettier-ignore-start -->
 
-Each module's README explains why it exists and how it works.
+## Addons
+
+### [Global Search in the Header](web_global_search.md)
+
+`web_global_search`
+
+A search button in the header bar that opens Odoo's command palette in its menus mode,
+so every app and menu item can be found by name without knowing Ctrl+K.
+
+### [Carbon Backend Theme](web_theme_carbon.md)
+
+`web_theme_carbon`
+
+IBM [Carbon Design System](https://carbondesignsystem.com/) styling for the Odoo
+backend. Light theme is Carbon **g10**, dark is **g100**.
+
+<!-- prettier-ignore-end -->
+
+<!-- odoo-nix:end addons -->
 
 ## Branches
 
