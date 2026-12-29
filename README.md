@@ -1,89 +1,101 @@
+<!-- odoo-nix:begin header -->
+
+<div align="center">
+
+<img src="web_global_search/static/description/icon.svg" width="80" alt="">
+
 # Avunu web addons
 
-Odoo 18.0 backend addons: an IBM Carbon Design System theme, in light and dark with per-company brand colours, and a header search button that works with any theme. They are built and maintained by [Avunu LLC](https://avunu.net) for our own client work and published for anyone to use. The repository extends [OCA/web](https://github.com/OCA/web): the theme builds on that repository's `web_responsive` and `web_dark_mode` rather than duplicating them.
+A Carbon theme and header search for the Odoo backend
 
-## Modules
+[![CI](https://github.com/Avunu/web-addons/actions/workflows/ci.yml/badge.svg?branch=18.0)](https://github.com/Avunu/web-addons/actions/workflows/ci.yml)
+[![License: AGPL-3](https://img.shields.io/badge/license-AGPL--3-blue)](LICENSE)
+[![Odoo 18.0](https://img.shields.io/badge/Odoo-18.0-blue)](https://github.com/odoo/odoo/tree/18.0)
+[![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/web-addons/)
 
-| Module | What it does | Licence |
-| --- | --- | --- |
-| [`web_theme_carbon`](web_theme_carbon/README.md) | IBM Carbon Design System theme for the Odoo backend, light (g10) and dark (g100), with per-company brand colours | AGPL-3.0-or-later |
-| [`web_global_search`](web_global_search/README.md) | A search button in the header bar that opens Odoo's command palette on menu search; works with any backend theme | AGPL-3.0-or-later |
+</div>
 
-Each module's README explains why it exists and how it works.
+<!-- odoo-nix:end header -->
 
-## Branches
+## Overview
 
-Each maintained Odoo series has its own branch (`18.0`, `19.0`), and pull requests go to the series they are for. This branch targets Odoo 18.0, the series named in `.odoo-series`. A release is a tag, `web_theme_carbon-18.0.x.y.z`, with the addon's zip and wheel attached to its GitHub release.
+These addons change the Odoo backend's look and navigation. The theme builds on `web_responsive` and `web_dark_mode` from [OCA/web](https://github.com/OCA/web).
 
-Work starts on `18.0`. Once a feature or fix is merged there, CI carries it to `19.0` as a pull request of its own, which merges by itself when it applies cleanly and the series' own gates pass; one with a conflict or a failing check is labelled `port-needs-work`. The label `port <branch>` carries a pull request to another series, such as a fix made on `19.0` that `18.0` needs, and `no-port` carries it nowhere. Releases stay separate: each series cuts its own, and its `<series>-release` branch (`18.0-release`) moves only with one.
+<!-- odoo-nix:begin addons -->
 
-## Install
+## Addons
 
-Requires Odoo 18.0 and a PostgreSQL database. Installing a module pulls in the modules it depends on (see below), and those must be on your `addons_path` first.
+### [Global Search in the Header](web_global_search/README.md)
 
-With a plain Odoo checkout, clone this repository on its `18.0` branch and add it to the addons path:
+`web_global_search`
+
+A search button in the header bar that opens Odoo's command palette in its menus mode,
+so every app and menu item can be found by name without knowing Ctrl+K.
+
+### [Carbon Backend Theme](web_theme_carbon/README.md)
+
+`web_theme_carbon`
+
+IBM [Carbon Design System](https://carbondesignsystem.com/) styling for the Odoo
+backend. Light theme is Carbon **g10**, dark is **g100**.
+
+<!-- odoo-nix:end addons -->
+
+<!-- odoo-nix:begin installation -->
+
+## Installation
+
+In a project built with [odoo-nix](https://github.com/Avunu/odoo-nix):
 
 ```sh
-git clone --branch 18.0 https://github.com/Avunu/web-addons.git
-odoo-bin --addons-path=odoo/addons,/path/to/web-addons,<your other addons paths> \
-  -d <database> -i web_theme_carbon --stop-after-init
+odoo module add Avunu/web-addons 18.0-release
 ```
 
-With [odoo-nix](https://github.com/Avunu/odoo-nix), add the repository from the dev shell. `odoo module add` accepts an `owner/repo` and a branch, adds it as a submodule, and the addons path is regenerated from the folders present (run `direnv reload` afterwards):
+Anywhere else, clone the repository and add it to your `addons_path`:
 
 ```sh
-odoo module add Avunu/web-addons 18.0
+git clone --branch 18.0-release https://github.com/Avunu/web-addons.git
 ```
 
-OCA dependencies can be added by module name, which also adds the OCA repository that holds them: `odoo module add web_responsive web_dark_mode`.
+Each addon is also a zip and a wheel on the [releases page](https://github.com/Avunu/web-addons/releases).
 
-## Dependencies
+The addons build on others from [OCA/web](https://github.com/OCA/web). Each addon's `__manifest__.py` lists what it needs.
 
-Each module's `__manifest__.py` is the source of truth. Besides the Odoo core module `web`, `web_theme_carbon` depends on the following. The OCA repository listed is the 18.0 branch; clone it, along with whatever its modules need in turn (their own manifests list it).
+<!-- odoo-nix:end installation -->
 
-| Module | Needs from OCA or others | Python packages |
-| --- | --- | --- |
-| `web_theme_carbon` | `web_responsive` and `web_dark_mode` ([OCA/web](https://github.com/OCA/web)), and `web_global_search` (this repository) | none |
-| `web_global_search` | none beyond `web` | none |
+<!-- odoo-nix:begin support -->
 
-Both OCA modules exclude `web_enterprise` in their manifests, so Odoo will not install the theme in a database that has Odoo Enterprise's `web_enterprise`.
+## Support
 
-`web_theme_carbon` also has a build-time pnpm toolchain for regenerating its Carbon tokens and IBM Plex fonts; it is not needed to run the theme, because the generated files are committed. See its README.
+- Documentation: [docs.avunu.net/web-addons/](https://docs.avunu.net/web-addons/)
+- Bug reports and questions: [GitHub issues](https://github.com/Avunu/web-addons/issues)
+- E-mail: <mail@avu.nu>
+
+<!-- odoo-nix:end support -->
+
+<!-- odoo-nix:begin development -->
 
 ## Development
 
-The repository carries its own development environment, built by [odoo-nix](https://github.com/Avunu/odoo-nix) in addons mode. OCB and the repositories these modules depend on are flake inputs pinned in `flake.lock`, and the Python environment is locked in `nix/`. You need Nix with flakes, and optionally direnv.
-
 ```sh
-git clone https://github.com/Avunu/web-addons.git && cd web-addons
-direnv allow                  # or: nix develop --no-pure-eval
-devenv up                     # PostgreSQL, Odoo and Mailpit
-odoo db provision             # a database with every module here installed
-odoo test web_theme_carbon
+direnv allow         # or: nix develop --no-pure-eval
+devenv up            # PostgreSQL, Odoo and Mailpit
+odoo db provision    # a database with every addon here installed
+odoo test web_global_search
 ```
 
-After `nix flake update`, or when a module gains a `depends` or a Python requirement, run `odoo project relock` and commit `flake.lock` and `nix/`. A new dependency on another repository also needs its input and an `externalSources` entry in `flake.nix`. See odoo-nix's [A repository of addons](https://github.com/Avunu/odoo-nix/blob/main/docs/scaffolding/addons-repository.md).
+Pull requests go to `18.0`. The managed files, checks and release flow are described in the [standards documentation](https://docs.avunu.net/odoo-nix/docs/standards/).
 
-## Tests
+<!-- odoo-nix:end development -->
 
-Odoo runs a module's tests when you install or update it with `--test-enable`. Select a module's tests with a `--test-tags` filter and use a throwaway database:
+## Third-party material
 
-```sh
-odoo-bin -c odoo.conf -d <testdb> -i web_theme_carbon \
-  --test-enable --test-tags /web_theme_carbon --stop-after-init
-```
+`web_theme_carbon` includes the IBM Plex Sans and IBM Plex Mono fonts (SIL Open Font License 1.1) in `static/fonts/`, with their licenses beside them. Its Carbon tokens are generated from IBM's Carbon packages (Apache-2.0).
 
-`web_theme_carbon` has automated tests for its brand colours and its cascade. Notes from its README:
+<!-- odoo-nix:begin license -->
 
-- The cascade tests check for conflicts in the compiled asset bundles, which a static scan of the SCSS cannot decide; the README runs them with `odoo -u web_theme_carbon --test-enable --stop-after-init`.
-- `pnpm run check` in the module directory (after `pnpm install`) checks that the generated assets are current: it regenerates them in memory, fails if the committed output is stale, and runs the drift audit in strict mode.
+## License
 
-## Licence
+AGPL-3, Copyright (c) Avunu LLC → [LICENSE](LICENSE)
 
-Every module is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE), as its `__manifest__.py` also states (`AGPL-3`, Odoo's identifier for version 3).
-
-`web_theme_carbon` vendors the IBM Plex Sans and IBM Plex Mono fonts (SIL Open Font License 1.1) under `static/fonts/`. They keep their own licence, whose texts sit next to the font files. Its Carbon token files, under `static/lib/carbon/` and `static/src/scss/generated/`, are generated at build time from IBM's Carbon packages (Apache-2.0).
-
-## Provenance
-
-`web_theme_carbon` moved here, with its history, from [Avunu/avunu-odoo-addons](https://github.com/Avunu/avunu-odoo-addons) in November 2026, when Avunu split that repository into one repository per OCA area.
+<!-- odoo-nix:end license -->

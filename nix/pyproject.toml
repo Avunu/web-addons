@@ -154,3 +154,7 @@ src-icon = "assets/icons/web-addons.png"
 
 [tool.odoo-nix.js-xml]
 exclude = ["web_theme_carbon/tools/"]
+
+[tool.odoo-nix.readme]
+title = "Avunu web addons"
+tagline = "A Carbon theme and header search for the Odoo backend"
